@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar__brand">
+      <div>
+        <h1>Expense Tracker</h1>
+        <p>Track your daily spending</p>
+      </div>
+    </div>
+
+    <div class="topbar__actions">
+      <label class="field field--sm">
+        Category Filter
+        <select id="filter-category">
+          <option value="All" selected>All</option>
+          <option value="Food">Food</option>
+          <option value="Transport">Transport</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Bills">Bills</option>
+          <option value="Other">Other</option>
+        </select>
+      </label>
+
+      <button id="clear-all" class="btn btn--ghost" type="button">Clear All</button>
+    </div>
+  </header>
+
+
+  <main class="container">
+    <!-- Summary -->
+    <section class="summary">
+      <article class="stat">
+        <h2>Total Expenses</h2>
+        <p id="total">0.00 EGP</p>
+      </article>
+      <article class="stat">
+        <h2>Highest Expense</h2>
+        <p id="highest">—</p>
+      </article>
+      <article class="stat">
+        <h2>Count</h2>
+        <p id="count">0</p>
+      </article>
+    </section>
+
+    <section class="grid">
+      <!-- Form Card -->
+      <section class="card">
+        <div class="card__head">
+          <h3>Add Expense</h3>
+          <p>Title and amount are required.</p>
+        </div>
+
+        <form id="expense-form" class="form">
+          <label class="field">
+            Title *
+            <input id="title" type="text" placeholder="e.g., Grocery items" />
+          </label>
+
+          <label class="field">
+            Amount * (EGP)
+            <input id="amount" type="number" min="0" step="0.01" placeholder="e.g., 120" />
+          </label>
+
+          <label class="field">
+            Category
+            <select id="category">
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Bills">Bills</option>
+              <option value="Other" selected>Other</option>
+            </select>
+          </label>
+
+          <label class="field">
+            Date
+            <input id="date" type="date" />
+          </label>
+
+          <button type="submit" class="btn btn--primary">Add Expense</button>
+          <p id="error" class="error"></p>
+        </form>
+      </section>
+
+      <!-- Table Card -->
+      <section class="card card--table">
+        <div class="card__head row">
+          <div>
+            <h3>Expenses</h3>
+            <p class="muted">Latest entries first.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="expenses-body"></tbody>
+          </table>
+
+          <p id="empty" class="muted empty">No expenses yet.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
